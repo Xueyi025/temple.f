@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temple.F | 100-Level Balance Simulator</title>
+<meta name="description" content="Explore Temple.F's endless mode. Try different upgrades, manage Spirit Embers, and see how long your build survives across 100 simulated levels.">
+<meta name="theme-color" content="#f5f2ea">
+<meta property="og:title" content="Temple.F | Spirit Embers &amp; Survival">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Can your build survive 100 levels? Compare spending strategies and see how each purchase changes the run.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23aa3929'/%3E%3Cpath d='M5 7Q20 16 35 7M6 14Q20 22 34 14M10 16V31M30 16V31M17 19V31M23 19V31M6 32H34' stroke='%23fffaf2' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f2ea;--paper:#fffef9;--ink:#203835;--muted:#596e6a;--line:#d5dbd2;--green:#13655c;--mist:#e4f0e9;--red:#aa3929;--gold:#92581d;--pink:#ffede6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;margin:auto;padding:0 30px 60px}header{padding:30px 0 19px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);gap:15px}
+.logo{display:flex;align-items:center;gap:17px}.seal{color:#fffaf2;background:var(--red);font:600 24px/1.18 "Songti SC",serif;padding:6px 7px;border-radius:3px;outline:1px solid var(--red);outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,31px);letter-spacing:1px;font-family:"Songti SC","Noto Serif CJK SC",serif}h2{font-size:19px}small,.muted,summary,footer{color:var(--muted);font-size:13px}.caps{letter-spacing:2px;font-size:11px;font-weight:700;color:var(--green)}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #becac1;border-radius:5px;background:var(--paper);padding:7px 11px}button:hover,select:hover{border-color:var(--green)}:focus-visible{outline:3px solid #bd7948;outline-offset:2px}
+button.active{background:var(--ink);color:white;border-color:var(--ink)}.row,.tabs,.buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}.tabs{margin:20px 0 10px}.tabs button{font-size:14px}
+#explain{margin-bottom:16px;color:var(--muted)}.board{border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:18px 21px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 15px}.stats>div{border-left:2px solid var(--line);padding-left:16px}.stats>div:first-child{border-color:var(--red)}.stats b{font:600 26px/1.5 Georgia,"Songti SC",serif;display:block}.stats span{font-size:13px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin:14px 0}.controls label{font-size:13px;color:var(--muted)}.controls select{width:100%;margin-top:4px;font-size:14px;color:var(--ink)}.flags{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:14px}input{accent-color:var(--green)}details{padding:12px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--green)}
+.chart{padding-top:14px;border-top:1px solid var(--line)}.bars{display:flex;align-items:end;height:85px;gap:2px;margin:8px 0 0;background:linear-gradient(0deg,transparent 49%,var(--line) 49%,var(--line) 50%,transparent 50%)}.bars i{flex:1;background:var(--green)}.bars .lost{background:var(--red)}.bars .none{height:3px;background:var(--line)}.bars .early{background:#88a99c}
+#caption{margin:8px 0 1px}.legend{font-size:12px;color:var(--muted)}.legend span{margin-left:14px}.loss{color:var(--red)}.good{color:var(--green)}.axes{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.ledger{margin:24px 0 12px}.scroller{overflow:auto;max-height:680px;background:var(--paper);border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid #e3e7de}th{font-weight:500;color:var(--paper);background:var(--ink);position:sticky;top:0;z-index:2}td:first-child,th:first-child,td:nth-child(7),th:nth-child(7){text-align:left}td:first-child,th:first-child{position:sticky;left:0;padding-left:14px;z-index:1}td:first-child{background:var(--paper);font-weight:600}th:first-child{z-index:3}tbody tr:nth-child(even) td{background:#f5f7f2}tbody tr.bad td{background:var(--pink)}tr:hover td{background:var(--mist)!important}td select{min-width:168px;font-size:13px;padding:6px 5px;max-width:207px}td strong{font-weight:650}td small{display:block;font-size:12px}.manual{color:var(--green);border-color:var(--green);background:#eef9f3}td:nth-child(7){width:215px}
+.notes{margin:12px 0;font-size:14px;line-height:1.85}.notes p{margin:9px 0}footer{margin-top:24px}#rules{margin-top:15px}.btn{font-size:13px}.cost{color:var(--gold)}.fold{margin-bottom:16px}#info{font-size:14px;margin:10px 0 12px}noscript{color:var(--red);font-weight:bold}
+@media(max-width:700px){main{padding:0 12px 35px}header{padding:18px 4px}.buttons{gap:4px}header .buttons{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stats b{font-size:21px}.stats>div{padding-left:10px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{font-size:13px;padding:8px 5px}.board{padding:14px 12px}.bars{gap:1px}th,td{padding:9px 7px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls select{font-size:13px;padding:8px 3px}.legend span{margin-left:4px}.seal{font-size:19px}.logo{gap:12px}}
+@media print{.scroller{overflow:visible;max-height:none;border:0}.buttons,.tabs,.fold,button,.btn,footer{display:none}.stats b{font-size:18px}body{background:white;font-size:12px}main{padding:0}th,td,td select{position:static!important;font-size:10px;padding:4px 3px}th{color:black;background:white}td select{min-width:0;max-width:114px;border:none;appearance:none}tr{break-inside:avoid}.bars i{print-color-adjust:exact;-webkit-print-color-adjust:exact}#rules{break-inside:avoid}@page{size:landscape;margin:10mm}}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,.seal,.stats b{font-family:Georgia,"Times New Roman",serif}
+h1{letter-spacing:-.5px}.seal{padding:7px 11px;text-align:center;line-height:1}.stats b{font-size:clamp(19px,2vw,26px);font-weight:500}.controls{grid-template-columns:repeat(auto-fit,minmax(199px,1fr))}
+.tabs button{font-weight:500}.controls select{min-width:0}.flags{column-gap:25px}#caption{margin-top:14px}
+#info{max-width:1000px}.scroller table{font-size:13px}.scroller td select{max-width:245px;width:100%;min-width:214px}.scroller td:nth-child(7){width:260px}.scroller td:nth-child(7) small{white-space:normal}td small{font-size:11px;letter-spacing:.3px}
+.notes{max-width:890px;line-height:1.65}.notes p{margin:12px 0}#lineup{line-height:1.9;white-space:pre-line}
+@media(max-width:730px){.tabs button{font-size:12px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label{display:flex;flex-direction:column;justify-content:space-between}.controls select{font-size:13px}.stats>div{padding-left:8px}.stats span{font-size:12px}.legend span{display:inline-block}.caps{letter-spacing:1.5px}.stats b{font-size:19px}h1{line-height:1.25}}
+@media(max-width:450px){.controls{grid-template-columns:1fr}.controls select{padding:10px}.tabs{gap:5px}.tabs button{padding:9px 3px}.bars{gap:1px}.stats b{font-size:17px}}
+@media print{.scroller table{font-size:9px}.scroller td select{width:145px;max-width:145px;min-width:0}.scroller td:nth-child(7){width:150px}.scroller td:first-child,.scroller th:first-child{position:static}tr{page-break-inside:avoid}thead{display:table-header-group}#rules{break-inside:auto}#info{display:none}}
+@media screen {
+.intro{margin:16px 0 12px;font-size:16px;max-width:970px}
+.tabs{margin-top:14px}.caps{letter-spacing:1.8px}
+.scroller{overscroll-behavior-x:contain}
+#caption{max-width:1030px}
+}
+@media screen and (max-width:730px){
+.tabs button{min-height:44px;white-space:normal}
+.controls select{min-height:42px}
+.intro{font-size:14px}.bars{gap:1px}
+.flags label{display:flex;align-items:flex-start;gap:7px}
+.flags input{flex-shrink:0;margin-top:4px}
+#info{font-size:13px}.scroller{max-height:70vh}
+.scroller th:first-child{z-index:5}
+.stats>div{min-width:0}.stats b{overflow-wrap:anywhere}
+}
+@media print{.intro{display:none}}
+</style></head>
+<body><main>
+<header><div class="logo"><div class="seal" aria-hidden="true">T<br>F</div><div><div class="caps">TEMPLE.F &nbsp; / &nbsp; ENDLESS MODE</div><h1>Spirit Embers &amp; Survival</h1></div></div><div class="buttons"><button class="btn" id="print">Print results</button></div></header>
+<p class="intro">Can your build survive 100 levels? Compare four scenarios, then change how you spend Spirit Embers between fights.</p>
+<noscript><style>.buttons,.tabs,.flags,.controls,.board,#reset,#info{display:none}</style>Static preview of the balanced build with incoming damage turned off. Enable JavaScript to change purchases and compare runs.</noscript>
+<div class="tabs" id="cases" aria-label="Simulation presets"><button data-i="0">01 &nbsp; Clear speed</button><button data-i="1">02 &nbsp; Survival</button><button data-i="2">03 &nbsp; Full-clear healing</button><button data-i="3">04 &nbsp; Healing + upgrades</button></div>
+<p id="explain"></p>
+<div class="board">
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="chart"><div class="row"><b>Spirit Embers earned per level</b><div class="legend">Max. 120 <span class="good">■ Full clear</span><span class="loss">■ Incomplete</span><span>— Unplayed</span></div></div>
+<div id="bars" class="bars" role="img" aria-label="Spirit Embers earned at each of 100 levels. Exact values appear in the table below."></div>
+<div class="axes"><span>Level 1</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<p class="muted" id="caption"></p></div></div>
+<div class="controls">
+<label>Spending strategy<select id="route"><option value="mix">Balanced</option><option value="gear">Gear first</option><option value="army">Soldiers first</option></select></label>
+<label>Incoming damage<select id="hit"><option value="0">Player takes no damage</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+<label>Missing HP restored on full clear<select id="rest"><option value="0">Off</option><option value="10">10%</option><option value="12">12%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option></select></label>
+<label>Legendary upgrades · 120 each<select id="up"><option value="0">Off</option><option value="8">+8% of starting DPS</option><option value="10">+10% of starting DPS</option><option value="12">+12% of starting DPS</option><option value="15">+15% of starting DPS</option><option value="20">+20% of starting DPS</option></select></label>
+<label>Damage per target · Bolt / Lotus<select id="power"><option value="0.5">10 / 25</option><option value="1" selected>20 / 50</option><option value="1.5">30 / 75</option><option value="0">0 / 0</option></select></label>
+</div>
+<div class="flags"><label><input type="checkbox" id="carry"> Start with Thunderbolt and Lotus Bloom unlocked</label><label><input type="checkbox" id="bonus"> Gain 5 current HP as well as 5 max HP after each level</label></div>
+<details class="fold"><summary>Simulation rules and assumptions</summary>
+<div class="notes">
+<p><b>Level timing.</b> Three enemies enter together. The next wave arrives three seconds after the last enemy falls. Combat ends after 9 minutes and 40 seconds or when the player clears the last wave. Surviving players have 20 seconds to visit one location before the fog arrives. Unfinished waves award no Embers for surviving or unspawned enemies. The player waits indoors during the fog. The simulation advances in 0.25-second steps and rounds displayed times up to the next second.</p>
+<p><b>Combat.</b> The player starts with 100 HP, 5 damage per second (DPS), 0 defense and 0 Spirit Embers. Normal, Fast, Elite and Heavy enemies start with 100, 160, 200 and 300 effective HP. At starting DPS they take 20, 32, 40 and 60 seconds to defeat. Each level after the first adds 10% of each enemy’s starting HP and 1 point of damage to the initial 20 per hit. The player attacks one target at a time in wave order. Each kill, including a soldier’s kill, awards 5, 8, 10 or 15 Embers according to enemy type.</p>
+<p><b>Damage to the player.</b> At 1×, facing two active enemies for 480 seconds costs the equivalent of one hit at the current level. Each enemy targeting the player deals 1/960 of a hit per second. Final damage equals incoming damage multiplied by 100 / (100 + defense). This is a test assumption about exposure. Soldiers can still die when the player is invulnerable.</p>
+<p><b>Between levels.</b> A full clear restores the selected percentage of missing HP. Next, max HP increases by 5. The extra HP starts empty unless the second checkbox is on. A surviving player can make one purchase, effective next level. The Safe House adds 25 to both current and max HP. The first visit costs 200 Embers and each subsequent visit costs 50 more. A player who dies cannot spend the last level’s earnings.</p>
+<p><b>Skills.</b> Skills start ready each level and recharge across waves. Thunderbolt and Lotus Bloom damage every active enemy every 20 and 40 seconds, respectively. Binding Charm stops the first enemy for 2 seconds every 12 seconds. Wind Step evades damage for 2 seconds every 15 seconds. Demon Ward halves enemy damage for 5 seconds every 25 seconds. Spirit Shield grants 3 seconds of invulnerability every 60 seconds. The player equips the three most recently learned skills. The carryover option models a returning player with the two damage skills already unlocked.</p>
+<p><b>Soldiers.</b> A Soldier, Elite Soldier and Temple General have 60, 120 and 200 HP, deal 2, 4 and 8 DPS, and have 0, 10 and 25 defense. They draw the attention of 1, 1 and 2 enemies, respectively, starting at the back of the wave. Each distracted enemy deals the equivalent of one hit every 10 seconds to its soldier. Up to two soldiers can serve at once. Wounds carry over, and fallen soldiers must be replaced.</p>
+<p><b>Gear.</b> Each purchase replaces the previous item at full price. Players can skip tiers. Common, Rare, Epic and Legendary weapons multiply starting DPS by 1.2, 1.5, 2 and 2.5. Armor grants 10, 25, 50 and 100 defense. Optional Legendary upgrades cost 120 Embers each and add the selected percentage of starting DPS. These bonuses add together. The balanced strategy starts checking for upgrades at Level 19.</p>
+</div></details>
+<div class="row ledger"><h2>Level-by-level purchases</h2><button class="btn" id="reset">Reset purchases</button></div>
+<p id="info">Open a purchase menu to see prices and how many more Embers you need. Changing a purchase recalculates the rest of the run. If a later choice becomes unavailable, you keep those Embers. Changing the preset or strategy clears manual choices.</p>
+<div class="scroller" role="region" aria-label="Scrollable level results" tabindex="0"><table aria-label="Spirit Ember income, purchases and survival by level"><thead><tr><th>Level</th><th>Kills</th><th>Time to fog</th><th>Start</th><th>Earned</th><th>Available</th><th>Purchase · cost</th><th>Left</th><th>HP after fight</th><th>Soldiers lost</th></tr></thead><tbody id="book"><tr><td>1 <small>AAA</small></td><td>9 / 9</td><td>3:26</td><td>0</td><td>45</td><td>45</td><td>Common Weapon · 40</td><td>5</td><td>100.0 / 100</td><td>0</td></tr><tr><td>2 <small>AAAB</small></td><td>12 / 12</td><td>4:22</td><td>5</td><td>63</td><td>68</td><td>Common Armor · 50</td><td>18</td><td>100.0 / 105</td><td>0</td></tr><tr><td>3 <small>AABBC</small></td><td>15 / 15</td><td>6:16</td><td>18</td><td>86</td><td>104</td><td>Save Embers · 0</td><td>104</td><td>100.0 / 110</td><td>0</td></tr><tr><td>4 <small>AABCDE</small></td><td>18 / 18</td><td>8:42</td><td>104</td><td>112</td><td>216</td><td>Rare Weapon · 120</td><td>96</td><td>100.0 / 115</td><td>0</td></tr><tr><td>5 <small>AAAABDD</small></td><td>21 / 21</td><td>8:08</td><td>96</td><td>120</td><td>216</td><td>Thunderbolt · 150</td><td>66</td><td>100.0 / 120</td><td>0</td></tr><tr><td>6 <small>ABCDEE</small></td><td>18 / 18</td><td>6:54</td><td>66</td><td>120</td><td>186</td><td>Rare Armor · 120</td><td>66</td><td>100.0 / 125</td><td>0</td></tr><tr><td>7 <small>ACCHJ</small></td><td>15 / 15</td><td>7:24</td><td>66</td><td>120</td><td>186</td><td>Elite Soldier · 80</td><td>106</td><td>100.0 / 130</td><td>0</td></tr><tr><td>8 <small>AAAABDD</small></td><td>21 / 21</td><td>7:24</td><td>106</td><td>120</td><td>226</td><td>Save Embers · 0</td><td>226</td><td>100.0 / 135</td><td>1</td></tr><tr><td>9 <small>ABCDEE</small></td><td>18 / 18</td><td>8:16</td><td>226</td><td>120</td><td>346</td><td>Save Embers · 0</td><td>346</td><td>100.0 / 140</td><td>0</td></tr><tr><td>10 <small>ACCHJ</small></td><td>15 / 15</td><td>8:28</td><td>346</td><td>120</td><td>466</td><td>Legendary Weapon · 400</td><td>66</td><td>100.0 / 145</td><td>0</td></tr><tr><td>11 <small>AAAABDD</small></td><td>21 / 21</td><td>6:09</td><td>66</td><td>120</td><td>186</td><td>Save Embers · 0</td><td>186</td><td>100.0 / 150</td><td>0</td></tr><tr><td>12 <small>ABCDEE</small></td><td>18 / 18</td><td>6:25</td><td>186</td><td>120</td><td>306</td><td>Safe House · 200</td><td>106</td><td>100.0 / 155</td><td>0</td></tr><tr><td>13 <small>ACCHJ</small></td><td>15 / 15</td><td>6:38</td><td>106</td><td>120</td><td>226</td><td>Save Embers · 0</td><td>226</td><td>125.0 / 185</td><td>0</td></tr><tr><td>14 <small>AAAABDD</small></td><td>21 / 21</td><td>6:55</td><td>226</td><td>120</td><td>346</td><td>Lotus Bloom · 300</td><td>46</td><td>125.0 / 190</td><td>0</td></tr><tr><td>15 <small>ABCDEE</small></td><td>18 / 18</td><td>6:16</td><td>46</td><td>120</td><td>166</td><td>Save Embers · 0</td><td>166</td><td>125.0 / 195</td><td>0</td></tr><tr><td>16 <small>ACCHJ</small></td><td>15 / 15</td><td>6:28</td><td>166</td><td>120</td><td>286</td><td>Save Embers · 0</td><td>286</td><td>125.0 / 200</td><td>0</td></tr><tr><td>17 <small>AAAABDD</small></td><td>21 / 21</td><td>6:40</td><td>286</td><td>120</td><td>406</td><td>Save Embers · 0</td><td>406</td><td>125.0 / 205</td><td>0</td></tr><tr><td>18 <small>ABCDEE</small></td><td>18 / 18</td><td>7:01</td><td>406</td><td>120</td><td>526</td><td>Legendary Armor · 450</td><td>76</td><td>125.0 / 210</td><td>0</td></tr><tr><td>19 <small>ACCHJ</small></td><td>15 / 15</td><td>7:06</td><td>76</td><td>120</td><td>196</td><td>Save Embers · 0</td><td>196</td><td>125.0 / 215</td><td>0</td></tr><tr><td>20 <small>AAAABDD</small></td><td>21 / 21</td><td>7:18</td><td>196</td><td>120</td><td>316</td><td>Safe House · 250</td><td>66</td><td>125.0 / 220</td><td>0</td></tr><tr><td>21 <small>ABCDEE</small></td><td>18 / 18</td><td>7:36</td><td>66</td><td>120</td><td>186</td><td>Save Embers · 0</td><td>186</td><td>150.0 / 250</td><td>0</td></tr><tr><td>22 <small>ACCHJ</small></td><td>15 / 15</td><td>8:01</td><td>186</td><td>120</td><td>306</td><td>Safe House · 300</td><td>6</td><td>150.0 / 255</td><td>0</td></tr><tr><td>23 <small>AAAABDD</small></td><td>21 / 21</td><td>8:07</td><td>6</td><td>120</td><td>126</td><td>Save Embers · 0</td><td>126</td><td>175.0 / 285</td><td>0</td></tr><tr><td>24 <small>ABCDEE</small></td><td>18 / 18</td><td>8:24</td><td>126</td><td>120</td><td>246</td><td>Save Embers · 0</td><td>246</td><td>175.0 / 290</td><td>0</td></tr><tr><td>25 <small>ACCHJ</small></td><td>15 / 15</td><td>8:28</td><td>246</td><td>120</td><td>366</td><td>Safe House · 350</td><td>16</td><td>175.0 / 295</td><td>0</td></tr><tr><td>26 <small>AAAABDD</small></td><td>21 / 21</td><td>8:27</td><td>16</td><td>120</td><td>136</td><td>Save Embers · 0</td><td>136</td><td>200.0 / 325</td><td>0</td></tr><tr><td>27 <small>ABCDEE</small></td><td>18 / 18</td><td>9:00</td><td>136</td><td>120</td><td>256</td><td>Save Embers · 0</td><td>256</td><td>200.0 / 330</td><td>0</td></tr><tr><td>28 <small>ACCHJ</small></td><td>15 / 15</td><td>9:14</td><td>256</td><td>120</td><td>376</td><td>Save Embers · 0</td><td>376</td><td>200.0 / 335</td><td>0</td></tr><tr><td>29 <small>AAAABDD</small></td><td>21 / 21</td><td>9:12</td><td>376</td><td>120</td><td>496</td><td>Safe House · 400</td><td>96</td><td>200.0 / 340</td><td>0</td></tr><tr><td>30 <small>ABCDEE</small></td><td>18 / 18</td><td>9:43</td><td>96</td><td>120</td><td>216</td><td>Save Embers · 0</td><td>216</td><td>225.0 / 370</td><td>0</td></tr><tr><td>31 <small>ACCHJ</small></td><td>14 / 15</td><td>10:00</td><td>216</td><td>105</td><td>321</td><td>Save Embers · 0</td><td>321</td><td>225.0 / 375</td><td>0</td></tr><tr><td>32 <small>AAAABDD</small></td><td>20 / 21</td><td>10:00</td><td>321</td><td>112</td><td>433</td><td>Save Embers · 0</td><td>433</td><td>225.0 / 380</td><td>0</td></tr><tr><td>33 <small>ABCDEE</small></td><td>17 / 18</td><td>10:00</td><td>433</td><td>110</td><td>543</td><td>Safe House · 450</td><td>93</td><td>225.0 / 385</td><td>0</td></tr><tr><td>34 <small>ACCHJ</small></td><td>14 / 15</td><td>10:00</td><td>93</td><td>105</td><td>198</td><td>Save Embers · 0</td><td>198</td><td>250.0 / 415</td><td>0</td></tr><tr><td>35 <small>AAAABDD</small></td><td>19 / 21</td><td>10:00</td><td>198</td><td>104</td><td>302</td><td>Save Embers · 0</td><td>302</td><td>250.0 / 420</td><td>0</td></tr><tr><td>36 <small>ABCDEE</small></td><td>16 / 18</td><td>10:00</td><td>302</td><td>102</td><td>404</td><td>Save Embers · 0</td><td>404</td><td>250.0 / 425</td><td>0</td></tr><tr><td>37 <small>ACCHJ</small></td><td>13 / 15</td><td>10:00</td><td>404</td><td>95</td><td>499</td><td>Save Embers · 0</td><td>499</td><td>250.0 / 430</td><td>0</td></tr><tr><td>38 <small>AAAABDD</small></td><td>19 / 21</td><td>10:00</td><td>499</td><td>104</td><td>603</td><td>Safe House · 500</td><td>103</td><td>250.0 / 435</td><td>0</td></tr><tr><td>39 <small>ABCDEE</small></td><td>15 / 18</td><td>10:00</td><td>103</td><td>97</td><td>200</td><td>Save Embers · 0</td><td>200</td><td>275.0 / 465</td><td>0</td></tr><tr><td>40 <small>ACCHJ</small></td><td>12 / 15</td><td>10:00</td><td>200</td><td>85</td><td>285</td><td>Save Embers · 0</td><td>285</td><td>275.0 / 470</td><td>0</td></tr><tr><td>41 <small>AAAABDD</small></td><td>17 / 21</td><td>10:00</td><td>285</td><td>91</td><td>376</td><td>Save Embers · 0</td><td>376</td><td>275.0 / 475</td><td>0</td></tr><tr><td>42 <small>ABCDEE</small></td><td>14 / 18</td><td>10:00</td><td>376</td><td>87</td><td>463</td><td>Save Embers · 0</td><td>463</td><td>275.0 / 480</td><td>0</td></tr><tr><td>43 <small>ACCHJ</small></td><td>12 / 15</td><td>10:00</td><td>463</td><td>85</td><td>548</td><td>Save Embers · 0</td><td>548</td><td>275.0 / 485</td><td>0</td></tr><tr><td>44 <small>AAAABDD</small></td><td>16 / 21</td><td>10:00</td><td>548</td><td>83</td><td>631</td><td>Safe House · 550</td><td>81</td><td>275.0 / 490</td><td>0</td></tr><tr><td>45 <small>ABCDEE</small></td><td>14 / 18</td><td>10:00</td><td>81</td><td>87</td><td>168</td><td>Save Embers · 0</td><td>168</td><td>300.0 / 520</td><td>0</td></tr><tr><td>46 <small>ACCHJ</small></td><td>12 / 15</td><td>10:00</td><td>168</td><td>85</td><td>253</td><td>Save Embers · 0</td><td>253</td><td>300.0 / 525</td><td>0</td></tr><tr><td>47 <small>AAAABDD</small></td><td>16 / 21</td><td>10:00</td><td>253</td><td>83</td><td>336</td><td>Save Embers · 0</td><td>336</td><td>300.0 / 530</td><td>0</td></tr><tr><td>48 <small>ABCDEE</small></td><td>13 / 18</td><td>10:00</td><td>336</td><td>79</td><td>415</td><td>Save Embers · 0</td><td>415</td><td>300.0 / 535</td><td>0</td></tr><tr><td>49 <small>ACCHJ</small></td><td>11 / 15</td><td>10:00</td><td>415</td><td>70</td><td>485</td><td>Save Embers · 0</td><td>485</td><td>300.0 / 540</td><td>0</td></tr><tr><td>50 <small>AAAABDD</small></td><td>15 / 21</td><td>10:00</td><td>485</td><td>78</td><td>563</td><td>Save Embers · 0</td><td>563</td><td>300.0 / 545</td><td>0</td></tr><tr><td>51 <small>ABCDEE</small></td><td>13 / 18</td><td>10:00</td><td>563</td><td>79</td><td>642</td><td>Safe House · 600</td><td>42</td><td>300.0 / 550</td><td>0</td></tr><tr><td>52 <small>ACCHJ</small></td><td>11 / 15</td><td>10:00</td><td>42</td><td>70</td><td>112</td><td>Save Embers · 0</td><td>112</td><td>325.0 / 580</td><td>0</td></tr><tr><td>53 <small>AAAABDD</small></td><td>15 / 21</td><td>10:00</td><td>112</td><td>78</td><td>190</td><td>Save Embers · 0</td><td>190</td><td>325.0 / 585</td><td>0</td></tr><tr><td>54 <small>ABCDEE</small></td><td>12 / 18</td><td>10:00</td><td>190</td><td>74</td><td>264</td><td>Save Embers · 0</td><td>264</td><td>325.0 / 590</td><td>0</td></tr><tr><td>55 <small>ACCHJ</small></td><td>11 / 15</td><td>10:00</td><td>264</td><td>70</td><td>334</td><td>Save Embers · 0</td><td>334</td><td>325.0 / 595</td><td>0</td></tr><tr><td>56 <small>AAAABDD</small></td><td>14 / 21</td><td>10:00</td><td>334</td><td>70</td><td>404</td><td>Save Embers · 0</td><td>404</td><td>325.0 / 600</td><td>0</td></tr><tr><td>57 <small>ABCDEE</small></td><td>11 / 18</td><td>10:00</td><td>404</td><td>66</td><td>470</td><td>Save Embers · 0</td><td>470</td><td>325.0 / 605</td><td>0</td></tr><tr><td>58 <small>ACCHJ</small></td><td>11 / 15</td><td>10:00</td><td>470</td><td>70</td><td>540</td><td>Save Embers · 0</td><td>540</td><td>325.0 / 610</td><td>0</td></tr><tr><td>59 <small>AAAABDD</small></td><td>14 / 21</td><td>10:00</td><td>540</td><td>70</td><td>610</td><td>Save Embers · 0</td><td>610</td><td>325.0 / 615</td><td>0</td></tr><tr><td>60 <small>ABCDEE</small></td><td>11 / 18</td><td>10:00</td><td>610</td><td>66</td><td>676</td><td>Safe House · 650</td><td>26</td><td>325.0 / 620</td><td>0</td></tr><tr><td>61 <small>ACCHJ</small></td><td>10 / 15</td><td>10:00</td><td>26</td><td>60</td><td>86</td><td>Save Embers · 0</td><td>86</td><td>350.0 / 650</td><td>0</td></tr><tr><td>62 <small>AAAABDD</small></td><td>14 / 21</td><td>10:00</td><td>86</td><td>70</td><td>156</td><td>Save Embers · 0</td><td>156</td><td>350.0 / 655</td><td>0</td></tr><tr><td>63 <small>ABCDEE</small></td><td>11 / 18</td><td>10:00</td><td>156</td><td>66</td><td>222</td><td>Save Embers · 0</td><td>222</td><td>350.0 / 660</td><td>0</td></tr><tr><td>64 <small>ACCHJ</small></td><td>10 / 15</td><td>10:00</td><td>222</td><td>60</td><td>282</td><td>Save Embers · 0</td><td>282</td><td>350.0 / 665</td><td>0</td></tr><tr><td>65 <small>AAAABDD</small></td><td>13 / 21</td><td>10:00</td><td>282</td><td>65</td><td>347</td><td>Save Embers · 0</td><td>347</td><td>350.0 / 670</td><td>0</td></tr><tr><td>66 <small>ABCDEE</small></td><td>10 / 18</td><td>10:00</td><td>347</td><td>58</td><td>405</td><td>Save Embers · 0</td><td>405</td><td>350.0 / 675</td><td>0</td></tr><tr><td>67 <small>ACCHJ</small></td><td>10 / 15</td><td>10:00</td><td>405</td><td>60</td><td>465</td><td>Save Embers · 0</td><td>465</td><td>350.0 / 680</td><td>0</td></tr><tr><td>68 <small>AAAABDD</small></td><td>12 / 21</td><td>10:00</td><td>465</td><td>60</td><td>525</td><td>Save Embers · 0</td><td>525</td><td>350.0 / 685</td><td>0</td></tr><tr><td>69 <small>ABCDEE</small></td><td>10 / 18</td><td>10:00</td><td>525</td><td>58</td><td>583</td><td>Save Embers · 0</td><td>583</td><td>350.0 / 690</td><td>0</td></tr><tr><td>70 <small>ACCHJ</small></td><td>10 / 15</td><td>10:00</td><td>583</td><td>60</td><td>643</td><td>Save Embers · 0</td><td>643</td><td>350.0 / 695</td><td>0</td></tr><tr><td>71 <small>AAAABDD</small></td><td>12 / 21</td><td>10:00</td><td>643</td><td>60</td><td>703</td><td>Safe House · 700</td><td>3</td><td>350.0 / 700</td><td>0</td></tr><tr><td>72 <small>ABCDEE</small></td><td>10 / 18</td><td>10:00</td><td>3</td><td>58</td><td>61</td><td>Save Embers · 0</td><td>61</td><td>375.0 / 730</td><td>0</td></tr><tr><td>73 <small>ACCHJ</small></td><td>9 / 15</td><td>10:00</td><td>61</td><td>55</td><td>116</td><td>Save Embers · 0</td><td>116</td><td>375.0 / 735</td><td>0</td></tr><tr><td>74 <small>AAAABDD</small></td><td>12 / 21</td><td>10:00</td><td>116</td><td>60</td><td>176</td><td>Save Embers · 0</td><td>176</td><td>375.0 / 740</td><td>0</td></tr><tr><td>75 <small>ABCDEE</small></td><td>9 / 18</td><td>10:00</td><td>176</td><td>53</td><td>229</td><td>Save Embers · 0</td><td>229</td><td>375.0 / 745</td><td>0</td></tr><tr><td>76 <small>ACCHJ</small></td><td>9 / 15</td><td>10:00</td><td>229</td><td>55</td><td>284</td><td>Save Embers · 0</td><td>284</td><td>375.0 / 750</td><td>0</td></tr><tr><td>77 <small>AAAABDD</small></td><td>11 / 21</td><td>10:00</td><td>284</td><td>55</td><td>339</td><td>Save Embers · 0</td><td>339</td><td>375.0 / 755</td><td>0</td></tr><tr><td>78 <small>ABCDEE</small></td><td>9 / 18</td><td>10:00</td><td>339</td><td>53</td><td>392</td><td>Save Embers · 0</td><td>392</td><td>375.0 / 760</td><td>0</td></tr><tr><td>79 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>392</td><td>45</td><td>437</td><td>Save Embers · 0</td><td>437</td><td>375.0 / 765</td><td>0</td></tr><tr><td>80 <small>AAAABDD</small></td><td>11 / 21</td><td>10:00</td><td>437</td><td>55</td><td>492</td><td>Save Embers · 0</td><td>492</td><td>375.0 / 770</td><td>0</td></tr><tr><td>81 <small>ABCDEE</small></td><td>9 / 18</td><td>10:00</td><td>492</td><td>53</td><td>545</td><td>Save Embers · 0</td><td>545</td><td>375.0 / 775</td><td>0</td></tr><tr><td>82 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>545</td><td>45</td><td>590</td><td>Save Embers · 0</td><td>590</td><td>375.0 / 780</td><td>0</td></tr><tr><td>83 <small>AAAABDD</small></td><td>10 / 21</td><td>10:00</td><td>590</td><td>50</td><td>640</td><td>Save Embers · 0</td><td>640</td><td>375.0 / 785</td><td>0</td></tr><tr><td>84 <small>ABCDEE</small></td><td>8 / 18</td><td>10:00</td><td>640</td><td>43</td><td>683</td><td>Save Embers · 0</td><td>683</td><td>375.0 / 790</td><td>0</td></tr><tr><td>85 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>683</td><td>45</td><td>728</td><td>Save Embers · 0</td><td>728</td><td>375.0 / 795</td><td>0</td></tr><tr><td>86 <small>AAAABDD</small></td><td>10 / 21</td><td>10:00</td><td>728</td><td>50</td><td>778</td><td>Safe House · 750</td><td>28</td><td>375.0 / 800</td><td>0</td></tr><tr><td>87 <small>ABCDEE</small></td><td>8 / 18</td><td>10:00</td><td>28</td><td>43</td><td>71</td><td>Save Embers · 0</td><td>71</td><td>400.0 / 830</td><td>0</td></tr><tr><td>88 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>71</td><td>45</td><td>116</td><td>Save Embers · 0</td><td>116</td><td>400.0 / 835</td><td>0</td></tr><tr><td>89 <small>AAAABDD</small></td><td>9 / 21</td><td>10:00</td><td>116</td><td>45</td><td>161</td><td>Save Embers · 0</td><td>161</td><td>400.0 / 840</td><td>0</td></tr><tr><td>90 <small>ABCDEE</small></td><td>8 / 18</td><td>10:00</td><td>161</td><td>43</td><td>204</td><td>Save Embers · 0</td><td>204</td><td>400.0 / 845</td><td>0</td></tr><tr><td>91 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>204</td><td>45</td><td>249</td><td>Save Embers · 0</td><td>249</td><td>400.0 / 850</td><td>0</td></tr><tr><td>92 <small>AAAABDD</small></td><td>9 / 21</td><td>10:00</td><td>249</td><td>45</td><td>294</td><td>Save Embers · 0</td><td>294</td><td>400.0 / 855</td><td>0</td></tr><tr><td>93 <small>ABCDEE</small></td><td>8 / 18</td><td>10:00</td><td>294</td><td>43</td><td>337</td><td>Save Embers · 0</td><td>337</td><td>400.0 / 860</td><td>0</td></tr><tr><td>94 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>337</td><td>45</td><td>382</td><td>Save Embers · 0</td><td>382</td><td>400.0 / 865</td><td>0</td></tr><tr><td>95 <small>AAAABDD</small></td><td>9 / 21</td><td>10:00</td><td>382</td><td>45</td><td>427</td><td>Save Embers · 0</td><td>427</td><td>400.0 / 870</td><td>0</td></tr><tr><td>96 <small>ABCDEE</small></td><td>8 / 18</td><td>10:00</td><td>427</td><td>43</td><td>470</td><td>Save Embers · 0</td><td>470</td><td>400.0 / 875</td><td>0</td></tr><tr><td>97 <small>ACCHJ</small></td><td>8 / 15</td><td>10:00</td><td>470</td><td>45</td><td>515</td><td>Save Embers · 0</td><td>515</td><td>400.0 / 880</td><td>0</td></tr><tr><td>98 <small>AAAABDD</small></td><td>9 / 21</td><td>10:00</td><td>515</td><td>45</td><td>560</td><td>Save Embers · 0</td><td>560</td><td>400.0 / 885</td><td>0</td></tr><tr><td>99 <small>ABCDEE</small></td><td>8 / 18</td><td>10:00</td><td>560</td><td>43</td><td>603</td><td>Save Embers · 0</td><td>603</td><td>400.0 / 890</td><td>0</td></tr><tr><td>100 <small>ACCHJ</small></td><td>7 / 15</td><td>10:00</td><td>603</td><td>40</td><td>643</td><td>Save Embers · 0</td><td>643</td><td>400.0 / 895</td><td>0</td></tr></tbody></table></div>
+<div id="rules">
+<details><summary>Wave codes and enemy types</summary><div class="notes">
+<p>Levels 1–4 use AAA, AAAB, AABBC and AABCDE. From Level 5 onward, the game cycles through AAAABDD, ABCDEE and ACCHJ. These lineups contain 21, 18 and 15 enemies. All three take 480 seconds of uninterrupted combat at starting stats and pay 120 Spirit Embers for a full clear.</p><p id="lineup">A    Normal / Normal / Normal
+B    Normal / Normal / Fast
+C    Normal / Normal / Elite
+D    Normal / Fast / Fast
+E    Normal / Fast / Elite
+F    Normal / Normal / Heavy
+G    Fast / Elite / Elite
+H    Normal / Elite / Heavy
+I    Fast / Elite / Heavy
+J    Elite / Elite / Heavy</p>
+</div></details>
+<details><summary>How the spending strategies work</summary><div class="notes">
+<p><b>Balanced.</b> The first 18 levels follow the sample purchase order. The player saves when the next item is too expensive. After Level 10, a missed Legendary weapon takes priority as soon as the player can afford it. From Level 19, the player completes the Legendary gear set and upgrades damage when it falls behind the next level’s HP multiplier. Otherwise, the player saves for the Safe House.</p>
+<p><b>Gear first.</b> From Level 5, the player saves for a Legendary weapon and armor, then alternates between eligible upgrades and the Safe House. <b>Soldiers first.</b> From Levels 5 to 9, the player recruits a Temple General or an Elite Soldier whenever possible. Gear comes next, with replacement generals taking priority over the Safe House in later levels.</p>
+<p>Each strategy is one example. The table reports HP immediately after combat, before healing and purchases. If a player dies, the time column shows how long they survived that fight. If an inherited skill is already known, the player saves the Embers.</p>
+</div></details>
+<details><summary>Balance findings from the four default tests</summary><div class="notes">
+<p><b>When does the player fall behind?</b> In the balanced run with incoming damage off, the player first runs out of time at Level 31. One Heavy enemy survives, reducing the reward from 120 to 105 Embers. Income falls to 78 at Level 50 and 40 at Level 100. The gear-first strategy first times out at Level 21, and the soldiers-first strategy at Level 10.</p>
+<p><b>What does an ally buy?</b> An Elite Soldier hired for 80 Embers after Level 7 cuts the time to fog in Level 8 from 7:46 to 7:24. The soldier dies during that level. Saving the same 80 Embers lets the player buy the second Safe House upgrade one level sooner.</p>
+<p><b>Can the player survive?</b> At 1× incoming damage the balanced player dies in Level 7. Restoring 15% of missing HP after full clears extends that run to Level 38. With the same healing and repeatable upgrades worth 15% of starting DPS each, the player clears all 100 levels. At Level 100, both enemy HP and the player’s basic DPS reach 10.9 times their starting values.</p>
+<p><b>What still needs playtesting?</b> With both adjustments and 1.5× incoming damage, a new player dies at Level 8. A returning player with both damage skills clears Level 100. The size of that gap makes early damage, skill carryover and soldier costs priorities for playtesting. These reference results stay fixed when you edit the live simulation above.</p>
+</div></details>
+</div>
+<footer>TEMPLE.F &nbsp;/&nbsp; Endless mode &nbsp;·&nbsp; Deterministic design simulation. Results depend on the assumptions above. Changes last until you reload the page.</footer>
+</main><script>
+"use strict";
+const waves={A:"NNN",B:"NNF",C:"NNE",D:"NFF",E:"NFE",F:"NNH",G:"FEE",H:"NEH",I:"FEH",J:"EEH"};
+const mobs={N:[100,5,"Normal"],F:[160,8,"Fast"],E:[200,10,"Elite"],H:[300,15,"Heavy"]};
+const lineups=["AAA","AAAB","AABBC","AABCDE","AAAABDD","ABCDEE","ACCHJ"];
+const mult=[1,1.2,1.5,2,2.5],defs=[0,10,25,50,100];
+const troops=[[60,2,0,1],[120,4,10,1],[200,8,25,2]];
+const items={
+ keep:["Save Embers",0],
+ w1:["Common Weapon",40],w2:["Rare Weapon",120],w3:["Epic Weapon",240],w4:["Legendary Weapon",400],
+ a1:["Common Armor",50],a2:["Rare Armor",120],a3:["Epic Armor",250],a4:["Legendary Armor",450],
+ train:["Legendary Upgrade",120],s1:["Binding Charm",60],s2:["Wind Step",80],s3:["Thunderbolt",150],s4:["Demon Ward",180],s5:["Lotus Bloom",300],s6:["Spirit Shield",360],
+ b1:["Soldier",30],b2:["Elite Soldier",80],b3:["Temple General",160],hp:["Safe House",200]
+};
+const categories=[["Save",["keep"]],["Shop · Weapons",["w1","w2","w3","w4","train"]],["Shop · Armor",["a1","a2","a3","a4"]],["Daoist Camp",["s1","s2","s3","s4","s5","s6"]],["Side Hall",["b1","b2","b3"]],["Safe House",["hp"]]];
+const standard={route:"mix",rest:0,up:0,hit:0,thunder:20,lotus:50,bonus:false,carry:false,overrides:{},n:50};
+const line=L=>lineups[L<5?L-1:4+(L-5)%3];
+function price(k,p){return k==="hp"?200+50*p.life:items[k][1]}
+function reason(k,p,o) {
+ if(k[0]==='w' && p.w>=+k[1])return 'Equal or better gear equipped';
+ if(k[0]==='a' && p.a>=+k[1])return 'Equal or better gear equipped';
+ if(k==='train' && (!o.up||p.w<4))return o.up?'Requires a Legendary weapon':'Upgrades off';
+ if(k[0]==='s' && p.skills.includes(k))return 'Already learned';
+ if(k[0]==='b' && p.army.length>=2)return 'Both soldier slots filled';
+ if(p.bank<price(k,p))return 'Need another '+(price(k,p)-p.bank);
+ return '';
+}
+function buy(k,p){
+ p.bank-=price(k,p);
+ if(k[0]==='w')p.w=+k[1];
+ if(k[0]==='a')p.a=+k[1];
+ if(k[0]==='s'){p.skills.push(k);p.active.push(k);if(p.active.length>3)p.active.shift()}
+ if(k[0]==='b'){
+  const [hp,dps,arm,slots]=troops[+k[1]-1];p.army.push({hp,dps,arm,slots,k});
+ }
+ if(k==='train')p.training++;
+ if(k==='hp'){p.life++;p.hp+=25;p.max+=25}
+}
+const order=['','w1','a1','keep','w2','s3','a2','b2','keep','keep','w4','keep','hp','keep','s5','keep','keep','keep','a4'];
+function pick(l,p,o) {
+ const can=k=>!reason(k,p,o);
+ if(Object.prototype.hasOwnProperty.call(o.overrides,l))return o.overrides[l];
+ if(l>10&&can("w4"))return "w4";
+ if(l<order.length){
+  let k=order[l];
+  if(o.route==='gear'){
+   if(l<=4)return can(k)?k:'keep';
+   if(p.w<4)return can('w4')?'w4':'keep';
+   if(p.a<4)return can('a4')?'a4':'keep';
+   if(o.up && (1+0.1*l)>mult[p.w]+p.training*o.up/100+1e-6 && can('train'))return 'train';
+   return can('hp')?'hp':'keep';
+  }
+  if(o.route==='army'&&l>=5&&l<=9)k=can('b3')?'b3':can('b2')?'b2':'keep';
+  if(can(k))return k;
+  if((k[0]==='s'&&p.skills.includes(k))||k[0]==='b'&&p.army.length>=2)return 'keep';
+  if(p.w<4&&can('w4'))return 'w4';
+  return 'keep';
+ }
+ if(can('w4'))return 'w4';
+ if(p.w<4)return 'keep';
+ if(can('a4'))return 'a4';
+ if(p.a<4)return 'keep';
+ if(o.up && (1+0.10*l)>mult[p.w]+p.training*o.up/100+1e-6 && can('train'))return 'train';
+ if(o.route==='army'&&can('b3'))return 'b3';
+ return can('hp')?'hp':'keep';
+}
+function fight(l,p,o) {
+ const roster=line(l),groups=[...roster].map(k=>[...waves[k]]);
+ const count=groups.length*3,full=groups.flat().reduce((n,k)=>n+mobs[k][1],0);
+ const scale=1+(l-1)/10,atk=20+l-1,dm=100/(100+defs[p.a]);
+ const factor=mult[p.w]+p.training*o.up/100,base=5*factor,dt=0.25;
+ let t=0,kills=0,cash=0,losses=0,spent=0;
+ const clocks=[0,0,0,0,0,0,0],known=[0,...[1,2,3,4,5,6].map(i=>p.active.includes('s'+i))];
+ const cd=[0,12,15,20,25,40,60];
+ let freeze=null,endFreeze=0,shield=0,slowEnd=0,swift=0;
+ const drops={N:0,F:0,E:0,H:0};
+ function collect(arr){
+   for(let j=arr.length-1;j>=0;j--)if(arr[j].hp<=1e-7){const key=arr[j].k;kills++;cash+=mobs[key][1];drops[key]++;arr.splice(j,1)}
+ }
+ for(let i=0;i<groups.length;i++){
+  if(i)t=Math.min(580,t+3);
+  if(t>=580)break;
+  let foes=groups[i].map(k=>({k,hp:mobs[k][0]*scale}));
+  while(foes.length&&t<580&&p.hp>1e-7){
+   for(let s=1;s<=6;s++)if(known[s]&&t>=clocks[s]){
+    clocks[s]=t+cd[s];
+    if(s===1){freeze=foes[0];endFreeze=t+2}
+    if(s===2)swift=t+2;
+    if(s===4)slowEnd=t+5;
+    if(s===6)shield=t+3;
+    if(s===3||s===5){
+     for(let f of foes)f.hp-=s===3?o.thunder:o.lotus;
+     collect(foes);
+     if(!foes.length)break;
+    }
+   }
+   if(!foes.length){t+=dt;break}
+   let idx=foes.length-1,playerTargets=0;
+   for(const b of p.army){
+    const target=foes[Math.max(0,idx)];
+    target.hp-=dt*b.dps;
+    for(let n=0;n<b.slots&&idx>=0;n++,idx--){
+     const f=foes[idx];
+     if(!(f===freeze&&t<endFreeze))b.hp-=dt*atk/10*100/(100+b.arm)*(t<slowEnd?0.5:1);
+    }
+   }
+   for(let j=0;j<=idx;j++)if(!(foes[j]===freeze&&t<endFreeze))playerTargets++;
+   if(t>=shield&&t>=swift&&playerTargets>0){
+    const dmg=(o.hit/480)*(playerTargets/2)*dt*atk*dm*(t<slowEnd?0.5:1);
+    p.hp-=dmg;spent+=dmg;
+   }
+   foes[0].hp-=base*dt;
+   collect(foes);
+   for(let j=p.army.length-1;j>=0;j--)if(p.army[j].hp<=1e-7){p.army.splice(j,1);losses++}
+   t+=dt;
+  }
+  if(t>=580||p.hp<=1e-7)break;
+ }
+ return {l,roster,t,kills,cash,full,drops,scale,factor,atk,count,losses,spent,dead:p.hp<=1e-7,clear:kills===count&&p.hp>1e-7}
+}
+function sim(config={}){
+ const o={...standard,...config};
+ let start=o.carry?['s3','s5']:[];
+ const p={hp:100,max:100,bank:0,w:0,a:0,army:[],training:0,life:0,skills:[...start],active:[...start]};
+ const out=[];
+ for(let l=1;l<=o.n;l++){
+  const pre=p.bank,inHp=p.hp,def=defs[p.a],active=[...p.active],maxAtStart=p.max;
+  const f=fight(l,p,o);
+  p.bank+=f.cash;
+  const money=p.bank;
+  const opts={};for(const k in items)opts[k]={cost:price(k,p),why:reason(k,p,o)};
+  const request=f.dead?'keep':pick(l,p,o);
+  const why=opts[request].why,k=why?'keep':request;
+  const cost=opts[k].cost;
+  const after=Math.max(0,p.hp);
+  if(!f.dead){
+   if(f.clear)p.hp+=o.rest/100*(p.max-p.hp);p.max+=5;if(o.bonus)p.hp+=5;
+   buy(k,p);
+  }
+  out.push({...f,pre,def,active,maxAtStart,inHp,after,requested:request,why,k,cost,money,bal:p.bank,hpNext:Math.max(0,p.hp),max:p.max,army:p.army.map(b=>({...b})),opts});
+  if(f.dead)break;
+ }
+ return out;
+}
+const mmss=t=>Math.floor(Math.ceil(t)/60)+':'+String(Math.ceil(t)%60).padStart(2,'0');
+const $=id=>document.getElementById(id);
+let overrides={};
+const tabs=[...$('cases').querySelectorAll('button')];
+const presets=[[0,0,0],[1,0,0],[1,15,0],[1,15,15]];
+function choose(i){
+ const [x,y,z]=presets[i];
+ $('hit').value=x;$('rest').value=y;$('up').value=z;
+ $('route').value='mix';$('power').value=1;$('carry').checked=false;$('bonus').checked=false;
+ overrides={};run();
+}
+function offer(f){
+ if(f.dead)return '<span class="loss">Run ended</span>';
+ const override=Object.prototype.hasOwnProperty.call(overrides,f.l);
+ let h='<select data-l="'+f.l+'" aria-label="Choose a purchase after Level '+f.l+'" class="'+(override?'manual':'')+'"><option value="default"'+(override?'':' selected')+'>'+(override?'Use strategy':items[f.k][0]+' · '+f.cost)+'</option>';
+ for(const [g,keys] of categories){
+  h+='<optgroup label="'+g+'">';
+  for(const k of keys){
+   const a=f.opts[k]; const here=override&&overrides[f.l]===k;
+   h+='<option value="'+k+'"'+(here?' selected':'')+(a.why?' disabled':'')+'>'+items[k][0]+' · '+a.cost+(a.why?' ('+a.why+')':'')+'</option>';
+  }
+  h+='</optgroup>';
+ }
+ h+='</select>';
+ if(f.why)h+='<small class="loss">'+f.why+'. Embers saved.</small>';
+ return h;
+}
+function run(){
+ const val=k=>Number($(k).value);
+ const c={route:$('route').value,hit:val('hit'),rest:val('rest'),up:val('up'),thunder:20*val('power'),lotus:50*val('power'),carry:$('carry').checked,bonus:$('bonus').checked,n:100,overrides};
+ tabs.forEach((b,i)=>{const p=presets[i],active=c.hit===p[0]&&c.rest===p[1]&&c.up===p[2]&&c.route==='mix'&&c.thunder===20&&!c.bonus&&!c.carry&&!Object.keys(overrides).length;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ const results=sim(c),last=results[results.length-1],leak=results.find(f=>!f.dead&&!f.clear);
+ const total=results.reduce((a,f)=>a+f.cash,0);
+ const goods=results.filter(f=>f.clear).length;
+ $('explain').textContent=(c.hit?'Incoming damage is set to '+c.hit+'×. ':'The player takes no damage in this test of clear speed and income. ')+(c.rest?'Full clears restore '+c.rest+'% of missing HP. ':'Full clears grant no healing. ')+(c.up?'Each Legendary upgrade adds '+c.up+'% of starting DPS.':'Extra Legendary upgrades are off.');
+ const fields=[['Full clears',goods+' of '+last.l],['First timeout',leak?'Level '+leak.l:'None'],['Survival',last.dead?'Fell at Level '+last.l:c.hit?'Survived Level 100':'Damage off'],['Total Embers',total.toLocaleString('en-US')]];
+ $('stats').innerHTML=fields.map(([k,n])=>'<div><span>'+k+'</span><b>'+n+'</b></div>').join('');
+ let bars='';
+ for(let i=0;i<100;i++){
+  const f=results[i];
+  if(!f){bars+='<i class="none"></i>';continue}
+  bars+='<i class="'+(f.clear?(f.l<5?'early':''):'lost')+'" style="height:'+Math.max(1,100*f.cash/120)+'%" title="Level '+f.l+' · '+f.cash+' of '+f.full+' Spirit Embers"></i>';
+ }
+ $('bars').innerHTML=bars;
+ $('caption').textContent=(leak?'First timeout at Level '+leak.l+'. The player defeated '+leak.kills+' of '+leak.count+' enemies and missed '+(leak.full-leak.cash)+' Embers. ':last.dead?'The player cleared all previous levels. ':'The player cleared all 100 levels. ')+(last.dead?'The run ended '+mmss(last.t)+' into Level '+last.l+'.':'Level 100 yielded '+last.cash+' Embers in '+mmss(last.t+20)+' including the upgrade window.')+' At Level '+last.l+', enemy HP reached '+last.scale.toFixed(2)+'× and basic player DPS reached '+last.factor.toFixed(2)+'× their starting values. Skills and soldiers add separate damage.';
+ $('book').innerHTML=results.map(f=>'<tr'+(f.clear?'':' class="bad"')+'><td>'+String(f.l).padStart(2,'0')+'<small>'+f.roster+'</small></td><td>'+f.kills+' / '+f.count+'</td><td>'+mmss(f.t+(f.dead?0:20))+(f.dead?'<small class="loss">Defeated</small>':f.clear?'':'<small class="loss">Time limit</small>')+'</td><td>'+f.pre+'</td><td><strong class="'+(f.clear?'good':'loss')+'">'+f.cash+'</strong></td><td class="cost">'+f.money+'</td><td>'+offer(f)+'</td><td><strong>'+(f.dead?'—':f.bal)+'</strong></td><td>'+f.after.toFixed(1)+' / '+f.maxAtStart+'</td><td>'+f.losses+'</td></tr>').join('');
+}
+$('lineup').textContent=Object.entries(waves).map(([k,g])=>k+'    '+[...g].map(t=>mobs[t][2]).join(' / ')).join(String.fromCharCode(10));
+tabs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+for(let id of ['route','hit','rest','up','power','carry','bonus'])$(id).addEventListener('change',()=>{if(id==='route')overrides={};run()});
+$('reset').addEventListener('click',()=>{overrides={};run()});
+$('print').addEventListener('click',()=>window.print());
+$('book').addEventListener('change',e=>{
+ const box=e.target,l=+box.dataset.l;
+ if(!l)return;
+ if(box.value==='default')delete overrides[l];else overrides[l]=box.value;
+ run();
+ const target=$('book').querySelector('select[data-l="'+l+'"]');if(target)target.focus({preventScroll:true});
+});
+choose(0);
+</script></body></html>
