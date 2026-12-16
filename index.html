@@ -118,15 +118,15 @@ h1{letter-spacing:-.5px}.seal{padding:7px 11px;text-align:center;line-height:1}.
 .new-draw{display:flex;gap:15px;align-items:center}
 #reroll{background:var(--paper);font-size:14px;font-weight:600;color:#164d42;padding:6px 13px}
 #replay{color:#325f58;font-size:13px;text-underline-offset:3px}
-.fog-fields{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fog-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
 .fog-fields label{display:flex;flex-direction:column;justify-content:flex-end}
 .scroller .fog-menu{max-width:147px;min-width:130px}
 .scroller td:nth-child(6),.scroller th:nth-child(6){text-align:right}
 .scroller td:nth-child(7),.scroller th:nth-child(7){text-align:left}
 .scroller td .note{font-size:11.5px;max-width:180px;white-space:normal}
 .legend .fog-key{color:#92581d}
-@media screen and (max-width:920px){.fog-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media screen and (max-width:700px){.fog-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fog-fields label:first-child{grid-column:auto}.fog-fields label:last-child{grid-column:1/-1}#sample span{display:grid;gap:0;font-size:18px}#sample{justify-content:space-between;gap:5px}.weather>div:first-child{width:100%}.new-draw{margin-top:2px}.fog-head .bounty{font-size:13px}.scroller{max-height:70vh}}
+@media screen and (max-width:920px){.fog-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:700px){.fog-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.fog-fields label:first-child{grid-column:auto}#sample span{display:grid;gap:0;font-size:18px}#sample{justify-content:space-between;gap:5px}.weather>div:first-child{width:100%}.new-draw{margin-top:2px}.fog-head .bounty{font-size:13px}.scroller{max-height:70vh}}
 @media print{.new-draw{display:none}.policy{display:grid}.scroller{max-height:none}.fog-fields select{font-size:10px}.scroller td .fog-menu{max-width:96px}.scroller td .buy-menu{max-width:116px}.scroller td small{font-size:8px}}
 </style></head>
 <body><main>
@@ -140,13 +140,12 @@ h1{letter-spacing:-.5px}.seal{padding:7px 11px;text-align:center;line-height:1}.
     <div><div class="caps">AFTER THE UPGRADE WINDOW</div><h2 id="fog-title">Step into the fog?</h2></div>
     <div class="bounty" id="bounty"></div>
   </div>
-  <p class="fog-intro">After 20 seconds to spend Embers, the fog lasts up to 100 seconds. Step outside and one Mist Spirit attacks. If it survives until the fog lifts, it vanishes. You keep the wounds. Only a kill earns Embers for the next level.</p>
+  <p class="fog-intro">Spend Embers at one location in the 20 seconds before the fog. Each fog lasts <strong>50–100 seconds</strong>. Step outside and one Mist Spirit attacks. If it survives until the fog lifts, it vanishes. You keep the wounds. Only a kill earns Embers for the next level.</p>
   <div class="weather">
-    <div><div class="caps">FOG DURATION &nbsp; / &nbsp; FIRST FIVE LEVELS</div><div id="sample" aria-live="polite"></div></div>
+    <div><div class="caps">RANDOM FOG &nbsp; / &nbsp; 50–100 s &nbsp; / &nbsp; FIRST FIVE LEVELS</div><div id="sample" aria-live="polite"></div></div>
     <div class="new-draw"><button type="button" class="btn" id="reroll">Reroll fog</button><a id="replay" title="Reopen these fog durations with default combat settings">Replay this draw</a></div>
   </div>
   <div class="fog-fields">
-    <label>Random duration<select id="minimum"><option value="1">1–100 seconds</option><option value="10">10–100 seconds</option><option value="20">20–100 seconds</option><option value="30">30–100 seconds</option><option value="50">50–100 seconds</option></select></label>
     <label>Step outside<select id="delay"></select></label>
     <label>Player’s fog timer<select id="timer"><option value="hidden">Hidden</option><option value="visible">Visible countdown</option></select></label>
     <label>HP reserve<select id="reserve"><option value="20">20% of max HP</option><option value="30">30% of max HP</option><option value="40" selected>40% of max HP</option><option value="50">50% of max HP</option><option value="60">60% of max HP</option><option value="75">75% of max HP</option></select></label>
@@ -178,7 +177,7 @@ h1{letter-spacing:-.5px}.seal{padding:7px 11px;text-align:center;line-height:1}.
 <details class="fold"><summary>Simulation rules and assumptions</summary>
 <div class="notes">
 <p><b>Level timing.</b> Three enemies enter together. The next wave arrives three seconds after the last enemy falls. Combat ends after 9 minutes and 40 seconds or when the player clears the last wave. Surviving players have 20 seconds to visit one location before the fog arrives. Unfinished waves award no Embers for surviving or unspawned enemies. The fog starts by 10:00. When it lifts, the next level begins immediately. A level lasts at most 11:40 including fog. Combat uses 0.25-second steps. Clocks round up to the next second.</p>
-<p><b>Random fog.</b> Each level draws a whole number of seconds from the selected minimum through 100, with equal chances for all values except the previous duration. Consecutive levels never have the same fog length. Strategies share the same 100 draws. Change a purchase or a decision to replay the same conditions. Reroll fog generates a new sequence. The replay link opens the current sequence with the default build.</p>
+<p><b>Random fog.</b> Each fog lasts 50 to 100 seconds. The game picks a whole number uniformly and excludes the previous duration. The 20-second upgrade window comes before the fog and does not count toward its duration. Strategies share the same 100 draws. Change a purchase or a decision to replay the same conditions. Reroll fog generates a new sequence. The replay link opens the current sequence with the default build.</p>
 <p><b>Stay or leave.</b> Any of the four locations offers shelter. Waiting inside costs no HP. Leaving during the fog draws one Mist Spirit. The fight lasts at most the remaining fog time. If the fog already lifted, the exit is skipped. A surviving Spirit disappears without a reward. A kill by the final tick pays the selected bounty once if the player survives. No second Spirit spawns. Time left after the kill still counts toward the level.</p>
 <p><b>Mist Spirit.</b> It starts at 140 HP and scales with arena enemies. At 1× incoming damage it deals one level-scaled hit per 30 seconds of contact, spread over time. Armor, active skills and soldiers still work. Skill cooldowns run through shopping and waiting. A soldier draws the Spirit first. Wounds and losses carry over. These values and the default 25-Ember bounty are balance assumptions.</p>
 <p><b>HP reserve.</b> Before leaving, this strategy checks a trial fight for death, soldier loss and the selected HP threshold. With the timer hidden, the player plans for the longest possible fight without knowing this level’s draw. With a visible countdown, the player also checks whether a kill fits in the actual time left. The ledger always shows the actual durations for analysis.</p>
@@ -196,11 +195,11 @@ h1{letter-spacing:-.5px}.seal{padding:7px 11px;text-align:center;line-height:1}.
 </noscript>
 <div id="rules">
 <details><summary>How much is a trip into the fog worth? · 200 test runs</summary><div class="notes">
-<p>These reference runs use preset 04, Balanced spending, immediate exits, a hidden timer and 25 Embers per Spirit. Each strategy faces the same 200 sequences of 1–100 second fog draws (seeds 0–199). Results are averages from this model. They do not change with the controls above.</p>
+<p>These reference runs use preset 04, Balanced spending, immediate exits, a hidden timer and 25 Embers per Spirit. Each strategy faces the same 200 sequences of 50–100 second fog draws (seeds 0–199). Results are averages from this model. They do not change with the controls above.</p>
 <p><b>Stay inside.</b> All 200 runs survived Level 100 with 11,826 Embers earned and 491 HP remaining on average.</p>
-<p><b>Keep a 40% HP reserve.</b> All 200 runs survived Level 100. The player went outside 46.4 times on average. Of those Spirits, 35.3 fell and 11.1 vanished. The extra 883 Embers came at a cost. Average remaining HP fell to 357.</p>
-<p><b>Always go out.</b> None of the runs survived Level 100. The player earned 85 bonus Embers on average before falling in the arena around Level 5 or 6. Early fog damage made the next waves hard to survive.</p>
-<p><b>What if the player sees a countdown?</b> With the same HP reserve, the player could skip fights too long for the available time. The average bonus rose to 1,004 Embers. This assumes that the player can estimate fight length exactly.</p>
+<p><b>Keep a 40% HP reserve.</b> All 200 runs survived Level 100. The player defeated 43 Spirits in 43 trips, earning 1,075 extra Embers per run. Average remaining HP fell to 363.</p>
+<p><b>Always go out.</b> None of the runs survived Level 100. The player earned 100 bonus Embers in four encounters before falling in the Level 5 arena. Early fog damage made the next waves hard to survive.</p>
+<p><b>What if the player sees a countdown?</b> Showing the timer made no difference to the 40% reserve strategy with immediate exits. Every fight it chose took less than 50 seconds. Try waiting 40 seconds before stepping out to see how a shorter window changes the result.</p>
 </div></details>
 <details><summary>Wave codes and enemy types</summary><div class="notes">
 <p>Levels 1–4 use AAA, AAAB, AABBC and AABCDE. From Level 5 onward, the game cycles through AAAABDD, ABCDEE and ACCHJ. These lineups contain 21, 18 and 15 enemies. All three take 480 seconds of uninterrupted combat at starting stats and pay 120 Spirit Embers for a full clear.</p><p id="lineup">A    Normal / Normal / Normal
@@ -243,7 +242,7 @@ const items={
  b1:["Soldier",30],b2:["Elite Soldier",80],b3:["Temple General",160],hp:["Safe House",200]
 };
 const categories=[["Save",["keep"]],["Shop · Weapons",["w1","w2","w3","w4","train"]],["Shop · Armor",["a1","a2","a3","a4"]],["Daoist Camp",["s1","s2","s3","s4","s5","s6"]],["Side Hall",["b1","b2","b3"]],["Safe House",["hp"]]];
-const standard={route:"mix",rest:0,up:0,hit:0,thunder:20,lotus:50,bonus:false,carry:false,overrides:{},n:50,fogMode:"stay",fogReward:25,wait:0,reserve:40,fogChoices:{},fogMin:1,countdown:false};
+const standard={route:"mix",rest:0,up:0,hit:0,thunder:20,lotus:50,bonus:false,carry:false,overrides:{},n:50,fogMode:"stay",fogReward:25,wait:0,reserve:40,fogChoices:{},countdown:false};
 const line=L=>lineups[L<5?L-1:4+(L-5)%3];
 function price(k,p){return k==="hp"?200+50*p.life:items[k][1]}
 function reason(k,p,o) {
@@ -348,19 +347,23 @@ function fight(l,p,o) {
  }
  return {l,roster,t,kills,cash,full,drops,scale,factor,atk,count,losses,spent,clocks,dead:p.hp<=1e-7,clear:kills===count&&p.hp>1e-7}
 }
-const FOG_MAX=100, SPIRIT_HIT_INTERVAL=30;
+const FOG_MIN=50, FOG_MAX=100, SPIRIT_HIT_INTERVAL=30;
 function randomSeed(){return Math.floor(Math.random()*4294967296)}
-function rollFog(n,min=1,seed=randomSeed()){
+function rollFog(n,seed=randomSeed(),legacyMin=FOG_MIN){
+ // Older replay links used a selectable lower bound. Keep their valid
+ // opening draws, rejecting anything outside the current 50–100s rule.
+ const min=[1,10,20,30].includes(legacyMin)?legacyMin:FOG_MIN;
  // Sample uniformly from the allowed seconds, skipping the previous duration.
  const durations=[];
  let previous=0;
- for(let l=0;l<n;l++){
+ while(durations.length<n){
   let z=seed=(seed+0x6D2B79F5)>>>0;
   z=Math.imul(z^(z>>>15),z|1);
   z^=z+Math.imul(z^(z>>>7),z|61);
   const u=((z^(z>>>14))>>>0)/4294967296;
-  let draw=min+Math.floor(u*(FOG_MAX-min+(l===0?1:0)));
-  if(l>0&&draw>=previous)draw++;
+  let draw=min+Math.floor(u*(FOG_MAX-min+(previous===0?1:0)));
+  if(previous&&draw>=previous)draw++;
+  if(draw<FOG_MIN)continue;
   durations.push(draw);
   previous=draw;
  }
@@ -431,7 +434,7 @@ function resolveFog(l,f,p,o){
 }
 function sim(config={}){
  const o={...standard,...config};
- if(!o.durations)o.durations=rollFog(o.n,o.fogMin);
+ if(!o.durations)o.durations=rollFog(o.n);
  let start=o.carry?['s3','s5']:[];
  const p={hp:100,max:100,bank:0,w:0,a:0,army:[],training:0,life:0,skills:[...start],active:[...start]};
  const out=[];
@@ -465,18 +468,19 @@ const presets=[[0,0,0],[1,0,0],[1,15,0],[1,15,15]];
 const names={stay:'Stay inside',smart:'Use HP reserve',out:'Always go out'};
 const val=id=>Number($(id).value),fmt=n=>n.toLocaleString('en-US');
 const query=new URLSearchParams(location.search);
-const minArg=Number(query.get('min')),seedArg=query.get('fog');
+const seedArg=query.get('fog');
+const oldBound=Number(query.get('series')||query.get('min'));
+let legacyMin=seedArg&&[1,10,20,30].includes(oldBound)?oldBound:FOG_MIN;
 let seed=seedArg&&/^\d{1,10}$/.test(seedArg)&&Number(seedArg)<=4294967295?Number(seedArg):randomSeed();
 let overrides={},manual={stay:{},smart:{},out:{}},fogMode='smart',durations=[];
 const steps=Array.from({length:20},(_,i)=>i*5);
 const exitName=n=>n?'After '+n+'s':'Immediately';
-$('minimum').value=[1,10,20,30,50].includes(minArg)?minArg:1;
 $('delay').innerHTML=steps.map(n=>'<option value="'+n+'">'+exitName(n)+'</option>').join('');
 $('delay').value=0;$('timer').value='hidden';$('reserve').value=40;$('reward').value=25;
 function refreshFog(){
- durations=rollFog(100,val('minimum'),seed);
+ durations=rollFog(100,seed,legacyMin);
  $('sample').innerHTML=durations.slice(0,5).map((t,i)=>'<span><small>L'+(i+1)+'</small>'+t+'s</span>').join('');
- $('replay').href='?fog='+seed+'&min='+val('minimum');
+ $('replay').href='?fog='+seed+(legacyMin===FOG_MIN?'':'&series='+legacyMin);
 }
 function reset(){overrides={};manual={stay:{},smart:{},out:{}};run()}
 function choose(i){
@@ -570,8 +574,7 @@ $('lineup').textContent=Object.entries(waves).map(([k,g])=>k+'    '+[...g].map(t
 tabs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
 for(const id of Object.keys(names))$(id).addEventListener('click',()=>{fogMode=id;run()});
 for(const id of ['hit','rest','up','power','carry','bonus','timer','delay','reserve','reward'])$(id).addEventListener('change',run);
-$('minimum').addEventListener('change',()=>{refreshFog();run()});
-$('reroll').addEventListener('click',()=>{seed=randomSeed();refreshFog();run()});
+$('reroll').addEventListener('click',()=>{seed=randomSeed();legacyMin=FOG_MIN;refreshFog();run()});
 $('route').addEventListener('change',reset);
 $('reset').addEventListener('click',reset);
 $('print').addEventListener('click',()=>window.print());
